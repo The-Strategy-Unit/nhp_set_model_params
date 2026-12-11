@@ -17,7 +17,7 @@ validate_files <- function(files, version, ...) {
 
 
 get_schema <- function(version) {
-  stopifnot(grepl("^(v[1-5]\\.[0-9]+|dev)$", version))
+  stopifnot(grepl("^v[1-6]\\.[0-9]+$", version))
   schema_url <- build_schema_url(version)
   sch <- withr::local_tempfile()
   x <- utils::download.file(schema_url, sch, mode = "wb", quiet = TRUE)
